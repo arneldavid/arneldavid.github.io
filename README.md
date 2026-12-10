@@ -8,7 +8,13 @@ Edit [`assets/js/site-config.js`](assets/js/site-config.js) to change profile de
 
 Project thumbnails use `thumbnail` at 800 × 520 pixels and optional `thumbnailCompact` at 320 × 520 pixels. Project case studies and card content are configured in the same file. Homepage project lists are capped at four real projects; a theme with fewer than four configured projects shows only those projects. Projects-page lists are independent and have no four-card limit.
 
-Project modals include a **Copy Link** action. Each copied `#/projects/...` link opens the matching case study when visited directly or clicked from another site.
+Project modals include a **Copy Link** action. It copies a shareable page URL such as `https://arneldavid.github.io/projects/<slug>/`. Each of those pages (in [`projects/`](projects)) has its own title, description, and preview image for link previews, then opens the matching case study on the main site.
+
+These pages are generated. After adding, renaming, or retitling a project in `site-config.js`, regenerate them and commit the result:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/generate-project-pages.ps1
+```
 
 The contact form validates its fields and opens the visitor's default email app with a prepared message. It does not send or store submissions.
 

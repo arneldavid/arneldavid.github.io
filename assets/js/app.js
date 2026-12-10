@@ -453,9 +453,8 @@
     return `${name || "project"}-${project.id}`;
   }
   function projectLink(slug) {
-    const url = new URL(location.href);
-    url.hash = `/projects/${slug}`;
-    return url.href;
+    // Shareable path URL (projects/<slug>/) rather than a #hash, so it survives LinkedIn and other link wrappers.
+    return new URL(`projects/${slug}/`, location.href.split("#")[0].replace(/[^/]*$/, "")).href;
   }
   function renderRoute() {
     const imageViewer = $("#image-viewer-dialog");
