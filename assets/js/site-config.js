@@ -1,13 +1,3 @@
-/*
-  ╔══════════════════════════════════════════════════════════════════════╗
-  ║  EDIT THIS FILE TO PERSONALIZE THE PORTFOLIO.                        ║
-  ║  To hide a page: change enabled: true to enabled: false.             ║
-  ║  To add a page: add another item to the pages list, then add content ║
-  ║  for its type below. Supported types: home, experience, projects,    ║
-  ║  credentials, contact.                                               ║
-  ╚══════════════════════════════════════════════════════════════════════╝
-*/
-
 window.PORTFOLIO = {
   person: {
     name: "Arnel David",
@@ -77,7 +67,6 @@ window.PORTFOLIO = {
     }
   },
 
-  /* Change the order, label, icon, or enabled state of your navigation here. */
   pages: [
     { id: "home", label: "Home", icon: "⌂", type: "home", enabled: true },
     { id: "projects", label: "Projects", icon: "◈", type: "projects", enabled: true },
@@ -93,32 +82,7 @@ window.PORTFOLIO = {
     { name: "Data, Platforms & SEO", items: ["Airtable", "SQL", "Google Looker Studio", "Docker", "GitHub", "Technical SEO"] }
   ],
 
-  /*
-   * Use the SEO Workflow Automation Suite and AAI Scanner entries as templates.
-   * Projects can have multiple category tags and a distinct mark for the card.
-   * Each project needs a unique numeric `id`. featuredProjectIdsByTheme below
-   * controls homepage cards; projectsPageFeaturedProjectIdsByTheme independently
-   * controls the Projects page.
-   * Optional project metadata: role, client, team, duration.
-   * Add `content` to replace the default Challenge/Impact sections. Block types:
-   * text: heading, optional level (2 or 3), paragraphs, lead, list (strings or [label, detail])
-   * image: src, optional alt/caption; set placeholder: true until the file exists
-   * video: optional self-hosted video file with src
-   * youtube: id (replace "VIDEO_ID" with the video's 11-character ID), optional caption
-   * code: optional label and code
-   * Optional card screenshot: thumbnail path and thumbnailAlt description.
-   * `thumbnail` is the standard 800x520 image for project cards and modals.
-   * `thumbnailCompact` is an optional 320x520 image for compact homepage cards;
-   * leave it empty to reuse `thumbnail`.
-   * Projects without a thumbnail show a styled gradient screenshot placeholder.
-   * Use paths relative to this portfolio, e.g. assets/images/Projects/project-name/screen.webp.
-   * thumbnail sizes: 800x520 (standard), 320x520 (compact), 1600x1040 (modal), 400x260 (social media).
-   * Keep titles under 60 characters and summaries between 400 and 500 characters.
-   */
   featuredProjectIdsByTheme: {
-    // Homepage only: "all" controls All, and only the first four IDs are shown.
-    // Use the visible button names: all, automation, softwares,
-    // dataManagement, aiSystems, graphicsAndDesigns.
     all: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     automation: [8, 5, 11, 3],
     softwares: [2, 3, 1, 4],
@@ -127,7 +91,6 @@ window.PORTFOLIO = {
     graphicsAndDesigns: [12, 10, 2, 6]
   },
   projectsPageFeaturedProjectIdsByTheme: {
-    // Projects page only: every ID in each list is shown; there is no four-card limit.
     all: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     automation: [8, 3, 10, 11, 5, 6, 7, 2, 9],
     softwares: [2, 3, 4, 10, 6, 1],
