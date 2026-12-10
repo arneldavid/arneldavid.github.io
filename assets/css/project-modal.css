@@ -118,13 +118,16 @@
 
 .pm-header-actions {
   position: absolute;
-  top: 16px;
+  top: 18px;
   right: 70px;
   z-index: 3;
 }
 
 .pm-copy-link {
-  padding: 5px 10px;
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  padding: 0 16px;
   border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
   border-radius: 999px;
   color: var(--accent);
