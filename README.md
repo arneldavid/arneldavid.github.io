@@ -8,6 +8,8 @@ Edit [`assets/js/site-config.js`](assets/js/site-config.js) to change profile de
 
 Project thumbnails use `thumbnail` at 800 × 520 pixels and optional `thumbnailCompact` at 320 × 520 pixels. Project case studies and card content are configured in the same file. Homepage project lists are capped at four real projects; a theme with fewer than four configured projects shows only those projects. Projects-page lists are independent and have no four-card limit.
 
+Project modals include a **Copy Link** action. Each copied `#/projects/...` link opens the matching case study when visited directly or clicked from another site.
+
 The contact form validates its fields and opens the visitor's default email app with a prepared message. It does not send or store submissions.
 
 ## Preview locally

@@ -442,7 +442,21 @@
   }
 
   const renderers = { home: homePage, projects: projectsPage, experience: experiencePage, credentials: credentialsPage, contact: contactPage };
-  function getRoute() { const id = location.hash.replace("#/", "") || "home"; return enabledPages().find((page) => page.id === id) || enabledPages()[0]; }
+  function getRoute() { const id = location.hash.replace("#/", "").split("/")[0] || "home"; return enabledPages().find((page) => page.id === id) || enabledPages()[0]; }
+  function projectSlug(project) {
+    const name = String(project.slug || project.title || "project")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    return `${name || "project"}-${project.id}`;
+  }
+  function projectLink(slug) {
+    const url = new URL(location.href);
+    url.hash = `/projects/${slug}`;
+    return url.href;
+  }
   function renderRoute() {
     const imageViewer = $("#image-viewer-dialog");
     window.clearTimeout(typingTimer);
@@ -763,6 +777,7 @@
     headerStack.hidden = !(project.stack || []).length;
     const content = $("#project-dialog-content");
     content.dataset.projectIndex = String(index);
+    content.dataset.projectSlug = projectSlug(project);
     content.innerHTML = `
       <aside class="pm-side">
         ${projectModalThumbnail(project)}
@@ -782,6 +797,7 @@
       <main class="pm-main">
         ${detailBlocks.map((block) => renderProjectBlock(block, project)).join("")}
       </main>`;
+    $(".pm-copy-link", dialog).dataset.projectSlug = content.dataset.projectSlug;
     if (!dialog.open) dialog.showModal();
     const modalBody = $(".pm-scroll", dialog);
     if (modalBody) modalBody.scrollTop = 0;
@@ -1042,10 +1058,10 @@
   }
 
   function openProjectFromHash() {
-    const match = location.hash.match(/^#\/projects\/(.+)$/);
+    const match = location.hash.match(/^#\/projects\/.+-(\d+)$/);
     if (!match) return;
-    const slug = decodeURIComponent(match[1]);
-    const index = data.projects.findIndex((item) => item.slug === slug);
+    const id = Number(match[1]);
+    const index = data.projects.findIndex((item) => item.id === id);
     if (index >= 0) openProjectByIndex(index);
   }
 
@@ -1363,7 +1379,22 @@
     });
     bindImageViewerInteractions();
 
-    document.addEventListener("click", (event) => {
+    document.addEventListener("click", async (event) => {
+      const copyProjectLink = event.target.closest("[data-copy-project-link]");
+      if (copyProjectLink) {
+        const status = $(".pm-copy-status", copyProjectLink.parentElement);
+        const url = projectLink(copyProjectLink.dataset.projectSlug);
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error("Clipboard access is unavailable.");
+          await navigator.clipboard.writeText(url);
+          status.textContent = "Link copied.";
+        } catch (error) {
+          console.error("Could not copy project link:", error);
+          status.textContent = `Copy failed. Copy this URL: ${url}`;
+        }
+        return;
+      }
+
       const relatedProject = event.target.closest("[data-related-project]");
       if (relatedProject) {
         event.preventDefault();
